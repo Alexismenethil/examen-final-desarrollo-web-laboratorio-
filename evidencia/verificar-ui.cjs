@@ -1,9 +1,13 @@
 const { chromium } = require('playwright');
-const { copyFileSync, unlinkSync } = require('node:fs');
+const { copyFileSync, unlinkSync, existsSync } = require('node:fs');
 const assert = require('node:assert/strict');
 const data='server/data.json', backup='server/data.e2e-backup.json';
 const results={search:false,validation:false,create:false,edit:false,softDelete:false,negativeStock:false,movement:false,scanDeduplicated:false,offlineFifo:false,offlineConflict:false,role:false,errors:[]};
 (async()=>{
+  if(!existsSync(data)){
+    const response=await fetch('http://127.0.0.1:3000/api/products');
+    assert(response.ok && existsSync(data),'La API debe inicializar los datos de demostración.');
+  }
   copyFileSync(data,backup);
   const browser=await chromium.launch({headless:true});
   try{
