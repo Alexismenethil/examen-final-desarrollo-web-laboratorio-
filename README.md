@@ -1,5 +1,7 @@
 # FarmaVista · Laboratorio 14 (IS-882)
 
+[![FarmaVista CI/CD](https://github.com/Alexismenethil/examen-final-desarrollo-web-laboratorio-/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Alexismenethil/examen-final-desarrollo-web-laboratorio-/actions/workflows/ci-cd.yml)
+
 Panel de catálogo y abastecimiento para farmacia. Angular 22 y Angular Material en el frontend; Express REST en el backend; modelos y reglas Zod compartidos. El diseño usa un lenguaje de aplicación de escritorio: Roboto autohospedada, paneles planos, bordes definidos, tablas de lectura rápida y gráficos construidos con datos reales.
 
 ## Ejecutar localmente
@@ -47,3 +49,7 @@ docker build -t farmavista:lab14 .
 `Dockerfile` compila el frontend en una etapa Node y lo sirve desde Nginx con fallback SPA. `server/Dockerfile` y `docker-compose.yml` levantan también la API en `http://localhost:8080`. `.github/workflows/ci-cd.yml` define pruebas Jasmine, API y Playwright, compilación Angular, artefactos descargables y Docker Build para `main`.
 
 La guía propone `node:20-alpine`; Angular 22 requiere una versión posterior compatible, por lo que los Dockerfiles y el workflow usan Node 26. No se publican imágenes ni se envían datos a un servicio externo.
+
+## Informe y evidencia
+
+El [informe APA 7 en PDF](informe/Informe_Laboratorio_14_IS882_Alexis_Huamani_Rivera_APA7.pdf) reúne la portada, metodología, capturas reales de escritorio y móvil, pruebas y la ejecución verde de GitHub Actions. Los PNG y registros originales se conservan en `evidencia/`. Para regenerarlo: `python3 -m pip install -r informe/requirements.txt` y `python3 informe/generar.py`. Por defecto se guarda en `~/Downloads`; `FARMAVISTA_REPORT_PATH` permite elegir otra ruta.

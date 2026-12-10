@@ -22,7 +22,7 @@ export class Dashboard implements OnInit {
   byCategory=computed(()=>categories.map(name=>({name,units:this.products().filter(p=>p.categoria===name).reduce((s,p)=>s+p.stockActual,0),minimum:this.products().filter(p=>p.categoria===name).reduce((s,p)=>s+p.stockMinimo,0)})));
   maxCategory=computed(()=>Math.max(1,...this.byCategory().flatMap(c=>[c.units,c.minimum])));
   recentMovements=computed(()=>this.movements().slice().sort((a,b)=>b.creadoEn.localeCompare(a.creadoEn)).slice(0,5));
-  healthGradient=computed(()=>{const share=this.products().length?this.healthy()/this.products().length*100:0;return `conic-gradient(#38761d 0 ${share}%, #a61c00 ${share}% 100%)`;});
+  healthGradient=computed(()=>{if(!this.products().length)return '#e8eaed';const share=this.healthy()/this.products().length*100;return `conic-gradient(#38761d 0 ${share}%, #a61c00 ${share}% 100%)`;});
   ngOnInit(){this.load();}
   load(){this.loading.set(true);forkJoin({products:this.service.buscarProductos(),movements:this.service.listarMovimientos()}).subscribe({next:r=>{this.products.set(r.products);this.movements.set(r.movements);this.loading.set(false);this.error.set('');},error:e=>{this.error.set(e.message);this.loading.set(false);}});}
   newProduct(){if(localStorage.getItem('farmavista-role')==='operador')return;this.dialog.open(ProductDialog,{width:'680px',maxWidth:'calc(100vw - 24px)',disableClose:true,enterAnimationDuration:'0ms',exitAnimationDuration:'0ms'}).afterClosed().subscribe(saved=>{if(saved)this.load();});}

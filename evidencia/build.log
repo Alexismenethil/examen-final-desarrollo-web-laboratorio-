@@ -1,0 +1,23 @@
+
+> farmavista@0.0.0 build
+> ng build --configuration=production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-R2SO3O3V.js    | main          | 328.10 kB |                88.81 kB
+styles-NKJBEMJX.css | styles        |   7.77 kB |                 1.44 kB
+
+                    | Initial total | 335.86 kB |                90.25 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-D8FsI4M2.js   | -             | 553.06 kB |               106.63 kB
+chunk-B5a80InE.js   | catalogo      | 228.28 kB |                42.58 kB
+chunk-DaWnRzuZ.js   | -             |  49.82 kB |                10.62 kB
+chunk-DXwcB5DH.js   | dashboard     |  32.19 kB |                 7.09 kB
+chunk-L85B8IMv.js   | movimientos   |  17.79 kB |                 5.24 kB
+
+Application bundle generation complete. [2.059 seconds] - 2026-12-10T20:04:50.488Z
+
+Output location: /Users/macbook/Documents/LABORATORIOS_400_II/DESARROLLO WEB/Laboratorio14/dist/farmavista
+

@@ -1,0 +1,18 @@
+
+> farmavista@0.0.0 test:e2e
+> node evidencia/verificar-ui.cjs
+
+{
+  "search": true,
+  "validation": true,
+  "create": true,
+  "edit": true,
+  "softDelete": true,
+  "negativeStock": true,
+  "movement": true,
+  "scanDeduplicated": true,
+  "offlineFifo": true,
+  "offlineConflict": true,
+  "role": true,
+  "errors": []
+}

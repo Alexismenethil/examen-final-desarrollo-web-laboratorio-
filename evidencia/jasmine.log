@@ -1,0 +1,44 @@
+
+> farmavista@0.0.0 test
+> ng test --watch=false --browsers=ChromeHeadless
+
+❯ Building...
+✔ Building...
+Initial chunk files                     | Names                                |  Raw size
+chunk-AUY5UBPZ.js                       | -                                    |   2.19 MB | 
+polyfills.js                            | polyfills                            | 970.92 kB | 
+test_main.js                            | test_main                            | 225.63 kB | 
+spec-app-core-productos.service.spec.js | spec-app-core-productos.service.spec |  87.92 kB | 
+jasmine-cleanup-0.js                    | jasmine-cleanup-0                    | 446 bytes | 
+
+                                        | Initial total                        |   3.47 MB
+
+Application bundle generation complete. [1.251 seconds] - 2026-12-10T20:23:27.929Z
+
+10 12 2026 15:23:27.995:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+10 12 2026 15:23:27.995:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+10 12 2026 15:23:27.998:INFO [launcher]: Starting browser ChromeHeadless
+10 12 2026 15:23:29.277:INFO [Chrome Headless 158.0.0.0 (Mac OS 10.15.7)]: Connected on socket v__pOEPAUXb__BrkAAAA with id 20020812
+Chrome Headless 158.0.0.0 (Mac OS 10.15.7) ERROR: [36m'DEPRECATION: jasmine-core isn't an ES module but it was loaded as one. This is not a supported configuration.
+Error: 
+    at <Jasmine>
+    at ContextKarma.start (http://localhost:9876/absolute/Users/macbook/Documents/LABORATORIOS_400_II/DESARROLLO%20WEB/Laboratorio14/node_modules/karma-jasmine/lib/adapter.js?db55991565c0f0381ab0fb3c340df5194b4bef99:513:16)
+    at ContextKarma.loaded (http://localhost:9876/context.js:180:14)
+    at http://localhost:9876/context.html:60:22
+Note: This message will be shown only once. Set the verboseDeprecations config property to true to see every occurrence.'[39m
+
+Chrome Headless 158.0.0.0 (Mac OS 10.15.7) ERROR: 'DEPRECATION: jasmine-core isn't an ES module but it was loaded as one. This is not a supported configuration.
+Error: 
+    at <Jasmine>
+    at ContextKarma.start (http://localhost:9876/absolute/Users/macbook/Documents/LABORATORIOS_400_II/DESARROLLO%20WEB/Laboratorio14/node_modules/karma-jasmine/lib/adapter.js?db55991565c0f0381ab0fb3c340df5194b4bef99:513:16)
+    at ContextKarma.loaded (http://localhost:9876/context.js:180:14)
+    at http://localhost:9876/context.html:60:22
+Note: This message will be shown only once. Set the verboseDeprecations config property to true to see every occurrence.'
+
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 0 of 4[32m SUCCESS[39m (0 secs / 0 secs)
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 1 of 4[32m SUCCESS[39m (0 secs / 0.011 secs)
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 2 of 4[32m SUCCESS[39m (0 secs / 0.012 secs)
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 3 of 4[32m SUCCESS[39m (0 secs / 0.015 secs)
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 4 of 4[32m SUCCESS[39m (0 secs / 0.016 secs)
+[1A[2KChrome Headless 158.0.0.0 (Mac OS 10.15.7): Executed 4 of 4[32m SUCCESS[39m (0.019 secs / 0.016 secs)
+[32mTOTAL: 4 SUCCESS[39m

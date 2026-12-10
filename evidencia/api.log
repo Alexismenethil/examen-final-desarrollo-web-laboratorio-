@@ -1,0 +1,12 @@
+
+> farmavista@0.0.0 test:api
+> node evidencia/verificar-api.mjs
+
+{
+  "checks": 12,
+  "passed": true,
+  "createdId": "80af9e60-6afd-4d1c-b46f-fad36663dc48",
+  "initialStock": 3,
+  "stockAfterSale": 1,
+  "softDelete": true
+}
