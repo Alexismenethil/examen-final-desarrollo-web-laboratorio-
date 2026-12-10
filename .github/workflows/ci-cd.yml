@@ -27,7 +27,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Pruebas unitarias del servicio HTTP
         run: |
-          export CHROME_BIN="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          export CHROME_REAL="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          printf '%s\n' '#!/usr/bin/env bash' 'exec "$CHROME_REAL" --no-sandbox "$@"' > /tmp/farmavista-chrome
+          chmod +x /tmp/farmavista-chrome
+          export CHROME_BIN=/tmp/farmavista-chrome
           npm test -- --watch=false --browsers=ChromeHeadless
       - name: Reglas de negocio de la API
         run: npm run test:api
