@@ -1,0 +1,97 @@
+name: FarmaVista · pruebas y compilación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Jasmine, API e interfaz
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Preparar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Pruebas unitarias del servicio HTTP
+        run: |
+          export CHROME_BIN="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          npm test -- --watch=false --browsers=ChromeHeadless
+      - name: Reglas de negocio de la API
+        run: npm run test:api
+      - name: Recorrido funcional con servidores locales
+        run: |
+          npm run api > api-ci.log 2>&1 &
+          API_PID=$!
+          npm start > web-ci.log 2>&1 &
+          WEB_PID=$!
+          trap 'kill "$API_PID" "$WEB_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null && curl -fsS http://127.0.0.1:4200/ >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:3000/api/health
+          curl -fsS http://127.0.0.1:4200/ >/dev/null
+          npm run test:e2e
+      - name: Conservar evidencia de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-pruebas
+          path: |
+            evidencia/*.png
+            evidencia/*.log
+            api-ci.log
+            web-ci.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build:
+    name: Angular de producción
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --configuration=production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: farmavista-web
+          path: dist/farmavista/browser
+          if-no-files-found: error
+          retention-days: 7
+
+  docker-build:
+    name: Imagen Docker
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: farmavista:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

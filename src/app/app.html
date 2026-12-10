@@ -1,0 +1,29 @@
+<div class="app-shell">
+  <aside class="rail" aria-label="Navegación principal">
+    <a class="rail-brand" routerLink="/" aria-label="Inicio FarmaVista">
+      <span class="brand-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.medical"/></svg></span>
+      <span class="brand-copy"><strong>FarmaVista</strong><small>GESTIÓN DE INVENTARIO</small></span>
+    </a>
+    <div class="rail-group-label">OPERACIONES</div>
+    <nav class="rail-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" title="Resumen" aria-label="Resumen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.dashboard"/></svg><span>Resumen</span>
+      </a>
+      <a routerLink="/catalogo" routerLinkActive="active" title="Catálogo" aria-label="Catálogo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.catalogue"/></svg><span>Catálogo</span>
+      </a>
+      <a routerLink="/movimientos" routerLinkActive="active" title="Movimientos" aria-label="Movimientos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.movements"/></svg><span>Movimientos</span>
+      </a>
+    </nav>
+    <div class="rail-foot"><span class="status-square"></span><span>API local conectada</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-title"><strong>Panel de administración</strong><span>Farmacia / Inventario</span></div>
+      <a class="top-search" routerLink="/catalogo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Buscar producto o SKU</span></a>
+      <div class="topbar-right"><span class="top-date">{{date}}</span><span class="vertical-rule"></span><button class="role-button" (click)="switchRole()" [title]="'Cambiar rol de demostración: '+role"><span class="avatar">AH</span><span class="role-copy"><b>Alexis H.</b><small>{{role==='supervisor'?'Supervisor':'Operador'}}</small></span><span class="chevron">⌄</span></button></div>
+    </header>
+    <main><router-outlet /></main>
+  </div>
+</div>

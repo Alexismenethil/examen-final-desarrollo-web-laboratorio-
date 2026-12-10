@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATA_FILE: /app/data/data.json
+    volumes:
+      - api_data:/app/data
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+volumes:
+  api_data:
